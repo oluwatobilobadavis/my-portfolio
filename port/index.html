@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Adeoti — Graphic Designer & Brand Identity</title>
+<meta name="description" content="Graphic designer crafting bold logos, brand identities and business branding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b07;
+    --bg-soft:#0d120c;
+    --card:#12170f;
+    --card-2:#151b12;
+    --line:rgba(240,255,230,0.09);
+    --line-strong:rgba(240,255,230,0.16);
+    --text:#f3f6ec;
+    --muted:#9aa694;
+    --muted-2:#6d786a;
+    --accent:#c3ff3d;
+    --accent-2:#8fe05a;
+    --accent-dim:rgba(195,255,61,0.12);
+    --radius:20px;
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    line-height:1.5;
+    position:relative;
+  }
+  ::selection{background:var(--accent);color:#0a0d07;}
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    line-height:1.05;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  ul{list-style:none;}
+  section{position:relative;z-index:2;}
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- grain overlay ---------- */
+  .grain{
+    position:fixed;inset:0;
+    z-index:60;
+    pointer-events:none;
+    opacity:0.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- ambient blobs ---------- */
+  .blob{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    z-index:0;
+    pointer-events:none;
+    opacity:0.35;
+    will-change:transform;
+  }
+  .blob-a{width:520px;height:520px;background:var(--accent);top:-180px;left:-160px;animation:drift1 22s ease-in-out infinite;}
+  .blob-b{width:420px;height:420px;background:#3a6b2f;top:40%;right:-180px;animation:drift2 26s ease-in-out infinite;}
+  .blob-c{width:380px;height:380px;background:var(--accent-2);bottom:-160px;left:30%;animation:drift1 20s ease-in-out infinite reverse;opacity:0.22;}
+  @keyframes drift1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,40px) scale(1.08);}}
+  @keyframes drift2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-50px,-30px) scale(1.1);}}
+
+  /* ---------- custom cursor ---------- */
+  .cursor-dot,.cursor-ring{
+    position:fixed;
+    top:0;left:0;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:100;
+    transform:translate(-50%,-50%);
+  }
+  .cursor-dot{width:6px;height:6px;background:var(--accent);}
+  .cursor-ring{width:34px;height:34px;border:1.5px solid rgba(195,255,61,0.55);transition:width .25s var(--ease),height .25s var(--ease),border-color .25s;}
+  .cursor-ring.grow{width:64px;height:64px;border-color:var(--accent);background:rgba(195,255,61,0.06);}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none;}}
+
+  /* ================= NAV ================= */
+  header.nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:50;
+    padding:22px 0;
+    transition:padding .35s var(--ease),background .35s var(--ease),border-color .35s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    padding:14px 0;
+    background:rgba(8,11,7,0.75);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:22px;
+    display:flex;align-items:center;gap:2px;
+  }
+  .logo .dot{color:var(--accent);}
+  .nav-links{
+    display:flex;gap:34px;
+    font-size:14px;font-weight:500;
+    color:var(--muted);
+  }
+  .nav-links a{position:relative;padding:4px 0;transition:color .25s;}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--accent);
+    transition:width .3s var(--ease);
+  }
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:12px 24px;
+    border-radius:100px;
+    font-size:14px;font-weight:600;
+    transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;
+    position:relative;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--accent);color:#0a0d07;}
+  .btn-primary:hover{box-shadow:0 0 0 6px rgba(195,255,61,0.14);}
+  .btn-ghost{border:1px solid var(--line-strong);color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent);background:var(--accent-dim);}
+  .burger{
+    display:none;flex-direction:column;gap:5px;width:26px;z-index:55;
+  }
+  .burger span{height:2px;background:var(--text);border-radius:2px;transition:all .3s var(--ease);}
+
+  .mobile-menu{
+    position:fixed;inset:0;
+    background:#0a0d07;
+    z-index:49;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    gap:28px;
+    transform:translateY(-100%);
+    transition:transform .5s var(--ease);
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;}
+
+  /* ================= HERO ================= */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    justify-content:center;
+    padding-top:140px;padding-bottom:80px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    margin:0 auto 26px;
+    padding:8px 18px;
+    border:1px solid var(--line-strong);
+    border-radius:100px;
+    font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);
+  }
+  .eyebrow .pulse{
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 0 rgba(195,255,61,.6);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(195,255,61,.55);}
+    70%{box-shadow:0 0 0 9px rgba(195,255,61,0);}
+    100%{box-shadow:0 0 0 0 rgba(195,255,61,0);}
+  }
+  .hero h1{
+    font-size:clamp(38px,7vw,84px);
+    max-width:920px;
+    margin:0 auto;
+  }
+  .hero h1 .cycle-line{
+    display:block;
+    color:var(--accent);
+    font-style:italic;
+    font-weight:600;
+    min-height:1.05em;
+  }
+  .cycle-word::after{
+    content:'';
+    display:inline-block;
+    width:3px;height:0.85em;
+    background:var(--accent);
+    margin-left:4px;
+    transform:translateY(2px);
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.sub{
+    max-width:540px;
+    margin:26px auto 40px;
+    color:var(--muted);
+    font-size:17px;
+  }
+  .hero-cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-lg{padding:16px 30px;font-size:15px;}
+
+  .scroll-cue{
+    margin:70px auto 0;
+    width:26px;height:42px;
+    border:1.5px solid var(--line-strong);
+    border-radius:20px;
+    display:flex;justify-content:center;padding-top:8px;
+  }
+  .scroll-cue .dot2{width:4px;height:8px;border-radius:3px;background:var(--accent);animation:scrolldown 1.8s infinite;}
+  @keyframes scrolldown{0%{transform:translateY(0);opacity:1;}80%{transform:translateY(14px);opacity:0;}100%{opacity:0;}}
+
+  /* ================= MARQUEE ================= */
+  .marquee-wrap{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:22px 0;
+    overflow:hidden;
+    background:var(--bg-soft);
+  }
+  .marquee-track{
+    display:flex;
+    width:max-content;
+    animation:scroll-x 28s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:20px;font-weight:500;
+    color:var(--muted-2);
+    padding:0 28px;
+    display:flex;align-items:center;gap:28px;
+    white-space:nowrap;
+  }
+  .marquee-track span i{color:var(--accent);font-style:normal;}
+  @keyframes scroll-x{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+  /* ================= SECTION HEADS ================= */
+  .section{padding:120px 0;}
+  .kicker{
+    color:var(--accent);
+    font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    margin-bottom:14px;
+    display:block;
+  }
+  .section-head{max-width:600px;margin-bottom:60px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);}
+  .section-head p{color:var(--muted);margin-top:14px;font-size:16px;}
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ================= ABOUT / PROFILE ================= */
+  .about-grid{
+    display:grid;
+    grid-template-columns:340px 1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .about-photo{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    overflow:hidden;
+    border:1px solid var(--line-strong);
+    background:linear-gradient(155deg,#1c2417,#0c0f09);
+    justify-self:center;
+  }
+  .about-photo img{
+    width:100%;height:100%;object-fit:cover;
+    filter:grayscale(15%) contrast(1.05);
+  }
+  .about-photo .ring{
+    position:absolute;inset:-14px;
+    border:1.5px dashed var(--line-strong);
+    border-radius:50%;
+    animation:spin 30s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .about-photo .badge{
+    position:absolute;bottom:10px;right:10px;
+    background:var(--accent);color:#0a0d07;
+    font-size:12px;font-weight:700;
+    padding:8px 14px;border-radius:100px;
+    box-shadow:0 6px 20px rgba(0,0,0,.4);
+  }
+  .about-copy h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px;}
+  .about-copy p{color:var(--muted);font-size:16px;margin-bottom:16px;max-width:520px;}
+  .about-stats{
+    display:flex;gap:36px;margin-top:32px;flex-wrap:wrap;
+  }
+  .stat b{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:30px;color:var(--accent);display:block;
+  }
+  .stat span{font-size:13px;color:var(--muted-2);}
+
+  /* ================= PROCESS ================= */
+  .process-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:36px;
+    position:relative;
+  }
+  .process-grid::before{
+    content:'';position:absolute;top:26px;left:16%;right:16%;height:1px;
+    background:repeating-linear-gradient(90deg,var(--line-strong) 0 8px,transparent 8px 16px);
+    z-index:0;
+  }
+  .p-step{position:relative;z-index:1;}
+  .p-num{
+    width:54px;height:54px;border-radius:50%;
+    background:var(--card);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--accent);
+    margin-bottom:22px;
+    transition:transform .4s var(--ease),background .4s;
+  }
+  .p-step:hover .p-num{transform:scale(1.12) rotate(-8deg);background:var(--accent-dim);}
+  .p-step h3{font-size:19px;margin-bottom:10px;}
+  .p-step p{color:var(--muted);font-size:14.5px;}
+
+  /* ================= PRICING ================= */
+  .pricing-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+  }
+  .price-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:36px 30px;
+    transition:transform .15s ease-out,border-color .35s;
+    position:relative;
+    overflow:hidden;
+  }
+  .price-card::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(195,255,61,0.12),transparent 60%);
+    opacity:0;transition:opacity .4s;
+    pointer-events:none;
+  }
+  .price-card:hover::before{opacity:1;}
+  .price-card:hover{border-color:var(--line-strong);}
+  .price-card.featured{
+    background:linear-gradient(165deg,#182310,#0d1209);
+    border-color:var(--accent);
+    transform:scale(1.045);
+  }
+  .price-tag{
+    display:inline-block;font-size:12px;font-weight:700;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;
+  }
+  .price-amount{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:38px;font-weight:700;margin-bottom:4px;
+  }
+  .price-amount sup{font-size:16px;font-weight:500;color:var(--muted);}
+  .price-amount span{font-size:14px;font-weight:500;color:var(--muted-2);}
+  .price-note{font-size:13px;color:var(--muted-2);margin-bottom:26px;}
+  .price-features{margin-bottom:30px;}
+  .price-features li{
+    display:flex;align-items:center;gap:10px;
+    font-size:14px;color:var(--muted);
+    padding:8px 0;
+    border-top:1px solid var(--line);
+  }
+  .price-features li:first-child{border-top:none;}
+  .price-features li svg{flex:none;color:var(--accent);}
+  .badge-rec{
+    position:absolute;top:22px;right:22px;
+    background:var(--accent);color:#0a0d07;
+    font-size:11px;font-weight:700;padding:5px 12px;border-radius:100px;
+  }
+
+  .pricing-banner{
+    margin-top:60px;
+    background:linear-gradient(120deg,var(--accent),#7fd94a);
+    border-radius:var(--radius);
+    padding:38px 46px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:20px;flex-wrap:wrap;
+    color:#0a0d07;
+    position:relative;overflow:hidden;
+  }
+  .pricing-banner h3{font-size:22px;}
+  .pricing-banner p{font-size:14px;opacity:.75;margin-top:4px;}
+  .pricing-banner .btn-primary{background:#0a0d07;color:var(--accent);}
+  .pricing-banner .btn-primary:hover{box-shadow:0 0 0 6px rgba(10,13,7,0.15);}
+
+  /* ================= TESTIMONIALS ================= */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .test-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+    transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+  }
+  .test-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--line-strong);
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .stars{display:flex;gap:3px;margin-bottom:18px;color:var(--accent);}
+  .test-card p.quote{color:var(--muted);font-size:15px;margin-bottom:26px;min-height:96px;}
+  .test-who{display:flex;align-items:center;gap:12px;}
+  .test-avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:linear-gradient(140deg,var(--accent),#3a6b2f);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;color:#0a0d07;font-size:15px;
+  }
+  .test-who b{font-size:14.5px;display:block;}
+  .test-who span{font-size:12.5px;color:var(--muted-2);}
+
+  /* ================= CONTACT ================= */
+  .contact-section{
+    background:var(--bg-soft);
+    border-top:1px solid var(--line);
+  }
+  .contact-inner{text-align:center;}
+  .contact-inner h2{font-size:clamp(30px,5vw,54px);max-width:760px;margin:0 auto 20px;}
+  .contact-inner h2 i{color:var(--accent);font-style:italic;}
+  .contact-inner > p{color:var(--muted);max-width:480px;margin:0 auto 50px;}
+  .contact-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+    margin-bottom:50px;
+  }
+  .c-card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:28px 22px;
+    text-align:left;
+    display:flex;flex-direction:column;gap:16px;
+    transition:transform .35s var(--ease),border-color .35s;
+  }
+  .c-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+  .c-icon{
+    width:44px;height:44px;border-radius:12px;
+    background:var(--accent-dim);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .c-card b{font-size:15px;display:block;margin-bottom:4px;}
+  .c-card span{font-size:14px;color:var(--muted);}
+
+  /* ================= FOOTER ================= */
+  footer{
+    border-top:1px solid var(--line);
+    padding:44px 0;
+  }
+  .footer-inner{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;
+  }
+  .footer-inner p{color:var(--muted-2);font-size:13.5px;}
+  .footer-links{display:flex;gap:22px;font-size:13.5px;color:var(--muted);}
+  .footer-links a:hover{color:var(--accent);}
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+    .about-grid{grid-template-columns:1fr;gap:44px;}
+    .about-photo{max-width:280px;}
+    .about-copy{text-align:center;}
+    .about-copy p{margin-left:auto;margin-right:auto;}
+    .about-stats{justify-content:center;}
+    .process-grid{grid-template-columns:1fr;gap:44px;}
+    .process-grid::before{display:none;}
+    .pricing-grid{grid-template-columns:1fr;}
+    .price-card.featured{transform:none;}
+    .test-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .section{padding:80px 0;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px;}
+    .hero{padding-top:120px;}
+    .pricing-banner{flex-direction:column;text-align:center;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="blob blob-a"></div>
+<div class="blob blob-b"></div>
+<div class="blob blob-c"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo">David Adeoti<span class="dot">.</span></a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost magnetic">Let's Talk</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#process">Process</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="pulse"></span> GRAPHIC DESIGNER — BASED IN NIGERIA</div>
+    <h1>
+      Turning Ordinary Brands Into
+      <span class="cycle-line"><span class="cycle-word" id="cycleWord">Bold Identity</span></span>
+    </h1>
+    <p class="sub">I design logos, brand identities and business branding that make people stop scrolling and start remembering. Clean concepts, sharp execution, real results.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn btn-primary btn-lg magnetic">See Pricing</a>
+      <a href="#contact" class="btn btn-ghost btn-lg magnetic">Start A Project →</a>
+    </div>
+    <div class="scroll-cue"><div class="dot2"></div></div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Brand Identity <i>✦</i> Logo Design <i>✦</i> Packaging <i>✦</i> Social Media Kits <i>✦</i> Print Design <i>✦</i> Business Branding <i>✦</i></span>
+    <span>Brand Identity <i>✦</i> Logo Design <i>✦</i> Packaging <i>✦</i> Social Media Kits <i>✦</i> Print Design <i>✦</i> Business Branding <i>✦</i></span>
+  </div>
+</div>
+
+<!-- ================= ABOUT / PROFILE ================= -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <div class="ring"></div>
+      <!-- REPLACE src BELOW WITH YOUR OWN PHOTO -->
+      <img src="image/Adex portrait copy 2.png" alt="Portrait of Tobi, graphic designer">
+    </div>
+    <div class="about-copy reveal">
+      <span class="kicker">About Me</span>
+      <h2>Hi, I'm David Oluwatobi Adeoti — I design brands people actually remember.</h2>
+      <p>For the past few years I've helped small businesses, creators and startups turn rough ideas into visual identities that feel intentional — logos, colour systems, and branding that hold up across every platform they touch.</p>
+      <p>I care about clarity over decoration. Every project starts with a real conversation about who you're trying to reach, then gets built into something that actually looks like you.</p>
+      <div class="about-stats">
+        <div class="stat"><b>132+</b><span>Projects delivered</span></div>
+        <div class="stat"><b>30+</b><span>Happy clients</span></div>
+        <div class="stat"><b>4+</b><span>Years designing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section" id="process" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">How I Work</span>
+      <h2>From brief to finished brand, in three clear steps.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="p-step reveal">
+        <div class="p-num">01</div>
+        <h3>Brief & Discovery</h3>
+        <p>You tell me about your business, your audience and what you want people to feel. I turn that into a clear creative direction.</p>
+      </div>
+      <div class="p-step reveal">
+        <div class="p-num">02</div>
+        <h3>Concept & Design</h3>
+        <p>I design 1–2 directions based on the brief, then refine the one that fits best into a complete, polished identity.</p>
+      </div>
+      <div class="p-step reveal">
+        <div class="p-num">03</div>
+        <h3>Delivery & Revisions</h3>
+        <p>You get final files in every format you need, plus rounds of revisions until it's exactly right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">Pricing</span>
+      <h2>Simple pricing, no surprises.</h2>
+      <p>Pick the package that fits where your brand is right now. Custom quotes available for bigger projects.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <span class="price-tag">Starter</span>
+        <div class="price-amount">₦8,000 <span>/ project</span></div>
+        <p class="price-note">Perfect for quick, one-off design needs.</p>
+        <ul class="price-features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Flyer / poster design</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Social media graphics</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 concepts, 1 revision</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 2–3 day delivery</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost magnetic" style="width:100%;">Get Started</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <span class="badge-rec">Most Popular</span>
+        <span class="price-tag">Logo Design</span>
+        <div class="price-amount">₦25,000 <span>/ project</span></div>
+        <p class="price-note">A complete logo built to carry your brand.</p>
+        <ul class="price-features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Starter, plus</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 2 unique logo concepts</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Colour & typography system</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Unlimited revisions</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> All source + print files</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary magnetic" style="width:100%;">Get Started</a>
+      </div>
+
+      <div class="price-card reveal">
+        <span class="price-tag">Full Branding</span>
+        <div class="price-amount">₦40,000 <span>/ project</span></div>
+        <p class="price-note">A complete identity for a business going all in.</p>
+        <ul class="price-features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Everything in Logo Design, plus</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Full brand guideline document</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Business card & letterhead</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Social media kit</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 40% On next starter project</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost magnetic" style="width:100%;">Get Started</a>
+      </div>
+
+    </div>
+
+    <div class="pricing-banner reveal">
+      <div>
+        <h3>Not sure which package fits?</h3>
+        <p>Send me a message and I'll help you pick the right one for your budget.</p>
+      </div>
+      <a href="#contact" class="btn btn-primary magnetic">Book A Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">Client Reviews</span>
+      <h2>What clients say after working with me.</h2>
+    </div>
+    <div class="test-grid">
+
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Tobi completely nailed our brand identity on the first try. Communication was smooth from start to finish and the final logo felt exactly like us." <!-- edit this quote --></p>
+        <div class="test-who">
+          <div class="test-avatar">RYL</div>
+          <div><b>Rave Yard Lagos</b><span>Event show</span></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"I've worked with a few designers before but this was by far the smoothest process. Fast turnaround, great concepts, and unlimited patience with revisions." <!-- edit this quote --></p>
+        <div class="test-who">
+          <div class="test-avatar">MS</div>
+          <div><b>Miss Sandra</b><span>Founder, Sansolux ltd</span></div>
+        </div>
+      </div>
+
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Our full branding package came out better than we imagined. From the logo to the business cards, everything feels premium and consistent." <!-- edit this quote --></p>
+        <div class="test-who">
+          <div class="test-avatar">CS</div>
+          <div><b>Conexia Services</b><span>Business Consulting</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section contact-section" id="contact">
+  <div class="wrap contact-inner">
+    <span class="kicker">Contact</span>
+    <h2 class="reveal">Let's build a brand you're <i>proud</i> to put your name on.</h2>
+    <p class="reveal">Reach out through whichever way is easiest — I usually reply within a few Seconds.</p>
+
+    <div class="contact-grid">
+      <a href="tel:08146273057" class="c-card reveal">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><b>Call</b><span>0814 627 3057</span></div>
+      </a>
+      <a href="https://wa.me/2349070705470" target="_blank" class="c-card reveal">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div><b>WhatsApp</b><span>0907 070 5470</span></div>
+      </a>
+      <a href="mailto:Princetobi177@gmail.com" class="c-card reveal">
+        <div class="c-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div><b>Email</b><span>Princetobi177@gmail.com</span></div>
+      </a>
+    </div>
+
+    <a href="https://wa.me/2349070705470" target="_blank" class="btn btn-primary btn-lg magnetic">Start A Project →</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap footer-inner">
+    <a href="#" class="logo">David Adeoti<span class="dot">.</span></a>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>© 2026 Creovibe media. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- custom cursor ----------
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  function ringLoop(){
+    rx += (mx-rx)*0.16; ry += (my-ry)*0.16;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  document.querySelectorAll('a,button,.price-card,.test-card,.c-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>ring.classList.add('grow'));
+    el.addEventListener('mouseleave',()=>ring.classList.remove('grow'));
+  });
+
+  // ---------- nav scroll state ----------
+  const nav = document.getElementById('siteNav');
+  window.addEventListener('scroll', ()=>{
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // ---------- mobile menu ----------
+  const burger = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', ()=>{
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click', ()=> mobileMenu.classList.remove('open'));
+  });
+
+  // ---------- hero cycling word (typing effect) ----------
+  const words = ["Bold Identity","Visual Impact","Timeless Logos","Lasting Reality"];
+  const cycleEl = document.getElementById('cycleWord');
+  let wIndex=0, charIndex=0, deleting=false;
+
+  function typeLoop(){
+    const current = words[wIndex];
+    if(!deleting){
+      charIndex++;
+      cycleEl.textContent = current.slice(0,charIndex);
+      if(charIndex === current.length){
+        deleting = true;
+        setTimeout(typeLoop, 1400);
+        return;
+      }
+    } else {
+      charIndex--;
+      cycleEl.textContent = current.slice(0,charIndex);
+      if(charIndex === 0){
+        deleting = false;
+        wIndex = (wIndex+1) % words.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 45 : 85);
+  }
+  typeLoop();
+
+  // ---------- scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---------- pricing card tilt / glow ----------
+  document.querySelectorAll('.price-card').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mx', x+'px');
+      card.style.setProperty('--my', y+'px');
+      const rotX = ((y/rect.height)-0.5) * -6;
+      const rotY = ((x/rect.width)-0.5) * 6;
+      card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) ${card.classList.contains('featured') ? 'scale(1.045)' : ''}`;
+    });
+    card.addEventListener('mouseleave', ()=>{
+      card.style.transform = card.classList.contains('featured') ? 'scale(1.045)' : '';
+    });
+  });
+
+  // ---------- magnetic buttons ----------
+  document.querySelectorAll('.magnetic').forEach(btn=>{
+    btn.addEventListener('mousemove', e=>{
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width/2;
+      const y = e.clientY - rect.top - rect.height/2;
+      btn.style.transform = `translate(${x*0.18}px, ${y*0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', ()=>{
+      btn.style.transform = 'translate(0,0)';
+    });
+  });
+</script>
+
+</body>
+</html>
